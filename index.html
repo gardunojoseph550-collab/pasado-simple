@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Past Interactive</title>
+
+<style>
+:root{
+    --purple:#ffd365;
+    --pink:#ff4ecd;
+    --blue:#00c3ff;
+    --yellow:#ffd166;
+    --bg:#f9f9ff;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(120deg,#f6d365,#fda085);
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,var(--purple),var(--pink));
+    color:white;
+    text-align:center;
+    padding:2rem;
+}
+
+/* NAV */
+nav{
+    background:rgba(0,0,0,0.7);
+    text-align:center;
+    padding:12px;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:var(--yellow);
+}
+
+/* CONTENEDOR */
+.container{
+    max-width:1100px;
+    margin:20px auto;
+    padding:20px;
+}
+
+/* TARJETAS */
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TITULOS */
+h2{
+    color:var(--purple);
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+/* BOTONES */
+button{
+    padding:12px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,var(--pink),var(--purple));
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* FLASHCARD */
+.flashcard{
+    text-align:center;
+    font-size:2rem;
+    padding:40px;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    color:white;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+/* IMAGEN */
+.img{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+/* TEXTO */
+p{
+    line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌟 MASTERING THE SIMPLE PAST 🌟</h1>
+<p>Learn, understand and practice English in a fun way</p>
+</header>
+
+<nav>
+<a href="#teoria">Theory</a>
+<a href="#verbos">Verbs</a>
+<a href="#flash">Flashcards</a>
+<a href="#game">Game</a>
+<a href="#quiz">Quiz</a>
+</nav>
+
+<div class="container">
+
+<!-- TEORIA -->
+<section id="teoria">
+<div class="card">
+<h2>📚 What is the Simple Past?</h2>
+
+<p>
+The simple past is a verb tense that we use to talk about actions that started and finished in the past. 
+It is one of the most important tenses in English because it helps us describe experiences, tell stories, 
+and explain events that already happened.
+</p>
+
+<p>
+For example, when you say "I played soccer yesterday", you are talking about an action that is completely finished.
+This tense is often used with time expressions such as yesterday, last week, last year, or ago.
+</p>
+
+<img class="img" src="">
+<h3>🔹 Regular Verbs</h3>
+<p>
+Regular verbs follow a simple rule: you just add <strong>-ed</strong> to the base form.
+This makes them easier to learn.
+</p>
+
+<ul>
+<li>Play → Played</li>
+<li>Watch → Watched</li>
+<li>Clean → Cleaned</li>
+</ul>
+
+<h3>🔹 Irregular Verbs</h3>
+<p>
+Irregular verbs do not follow a specific rule. Each verb has its own form in the past,
+so you need to memorize them little by little.
+</p>
+
+<ul>
+<li>Go → Went</li>
+<li>Eat → Ate</li>
+<li>See → Saw</li>
+</ul>
+
+</div>
+</section>
+
+<!-- VERBOS -->
+<section id="verbos">
+<div class="card">
+<h2>📖 Common Verbs</h2>
+<div class="grid" id="verbsList"></div>
+</div>
+</section>
+
+<!-- FLASHCARDS -->
+<section id="flash">
+<div class="card">
+<h2>🧠 Flashcards Practice</h2>
+<p>Click the card to reveal the past form</p>
+<div class="flashcard" onclick="flipCard()" id="flashcard">GO</div>
+<button onclick="nextCard()">Next</button>
+</div>
+</section>
+
+<!-- GAME -->
+<section id="game">
+<div class="card">
+<h2>🎮 Game: Regular or Irregular?</h2>
+<p id="gameWord">GO</p>
+<button onclick="check('regular')">Regular</button>
+<button onclick="check('irregular')">Irregular</button>
+<p id="result"></p>
+<p>Score: <span id="score">0</span></p>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<div class="card">
+<h2>📝 Quiz</h2>
+<p id="question"></p>
+<div id="answers"></div>
+</div>
+</section>
+
+</div>
+
+<script>
+
+/* VERBOS */
+const verbs=[
+        {inf: "Be", ps: "Was/Were", type: "irregular"}, {inf: "Have", ps: "Had", type: "irregular"},
+        {inf: "Do", ps: "Did", type: "irregular"}, {inf: "Say", ps: "Said", type: "irregular"},
+        {inf: "Go", ps: "Went", type: "irregular"}, {inf: "Get", ps: "Got", type: "irregular"},
+        {inf: "Make", ps: "Made", type: "irregular"}, {inf: "Know", ps: "Knew", type: "irregular"},
+        {inf: "Think", ps: "Thought", type: "irregular"}, {inf: "Take", ps: "Took", type: "irregular"},
+        {inf: "See", ps: "Saw", type: "irregular"}, {inf: "Come", ps: "Came", type: "irregular"},
+        {inf: "Want", ps: "Wanted", type: "regular"}, {inf: "Use", ps: "Used", type: "regular"},
+        {inf: "Find", ps: "Found", type: "irregular"}, {inf: "Give", ps: "Gave", type: "irregular"},
+        {inf: "Tell", ps: "Told", type: "irregular"}, {inf: "Work", ps: "Worked", type: "regular"},
+        {inf: "Call", ps: "Called", type: "regular"}, {inf: "Try", ps: "Tried", type: "regular"},
+        {inf: "Ask", ps: "Asked", type: "regular"}, {inf: "Need", ps: "Needed", type: "regular"},
+        {inf: "Feel", ps: "Felt", type: "irregular"}, {inf: "Become", ps: "Became", type: "irregular"},
+        {inf: "Leave", ps: "Left", type: "irregular"}
+    ];
+
+/* MOSTRAR VERBOS */
+const list=document.getElementById("verbsList");
+verbs.forEach(v=>{
+list.innerHTML+=`<div class="card">${v.inf} → ${v.ps}</div>`;
+});
+
+/* FLASHCARDS */
+let index=0, flipped=false;
+
+function flipCard(){
+flipped=!flipped;
+document.getElementById("flashcard").innerText=
+flipped?verbs[index].ps:verbs[index].inf;
+}
+
+function nextCard(){
+index=(index+1)%verbs.length;
+flipped=false;
+document.getElementById("flashcard").innerText=verbs[index].inf;
+}
+
+/* GAME */
+let current=verbs[0], score=0;
+
+function newWord(){
+current=verbs[Math.floor(Math.random()*verbs.length)];
+document.getElementById("gameWord").innerText=current.inf;
+}
+
+function check(type){
+if(type===current.type){
+score++;
+document.getElementById("result").innerText="Correct!";
+}else{
+document.getElementById("result").innerText="Wrong!";
+}
+document.getElementById("score").innerText=score;
+newWord();
+}
+newWord();
+
+/* QUIZ */
+const quiz=[
+{q:"Yesterday I ___ to school",a:["go","went","goed"],c:"went"},
+{q:"She ___ TV last night",a:["watch","watched","watching"],c:"watched"},
+{q:"We ___ pizza",a:["eat","ate","eated"],c:"ate"}
+];
+
+let qIndex=0;
+
+function showQ(){
+let q=quiz[qIndex];
+document.getElementById("question").innerText=q.q;
+
+let html="";
+q.a.forEach(opt=>{
+html+=`<button onclick="answer('${opt}')">${opt}</button>`;
+});
+document.getElementById("answers").innerHTML=html;
+}
+
+function answer(opt){
+qIndex++;
+if(qIndex<quiz.length){
+showQ();
+}else{
+document.getElementById("question").innerText="🎉 Finished!";
+document.getElementById("answers").innerHTML="";
+}
+}
+
+showQ();
+
+</script>
+
+</body>
+</html>
